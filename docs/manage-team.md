@@ -56,7 +56,7 @@
 ### Alex
 
 <div style="width: 200px; text-align: center;">
-  <img src="." alt="" style="border-radius: 50%;">
+  <img src="" alt="" style="border-radius: 50%;">
   <p><strong>姓名：</strong> Alex </p>
   <p><strong>职位：</strong> 教练｜Coach</p>
   <p><strong>工作经历：</strong></p>
