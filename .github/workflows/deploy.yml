@@ -42,3 +42,18 @@ jobs:
       - name: Publish Lite only
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: ossutil cp -rf docs/.vuepress/dist oss://yiqiti-website/lite/
+
+  notify-main:
+    needs: build
+    if: github.repository == 'yqtfc/yqtfc.github.io' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions: {}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request sync of this published Lite revision
+        env:
+          GH_TOKEN: ${{ secrets.YQT_SYNC_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN" || { echo "::error::请配置 YQT_SYNC_TOKEN"; exit 1; }
+          gh api --method POST repos/yqtfc/yqt-fc-website/actions/workflows/deploy-oss.yml/dispatches \
+            -f ref=main -f "inputs[lite_sha]=$GITHUB_SHA"
+          echo "已通知[新版工作流](https://github.com/yqtfc/yqt-fc-website/actions/workflows/deploy-oss.yml)检查 $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
