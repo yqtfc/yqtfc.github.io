@@ -4,7 +4,7 @@ heroImage: /logo.png
 heroText: 一起踢足球训练营
 tagline: 轻松训练，无拘踢球，让足球回归原本的纯粹
 actionText: 快速加入 →
-actionLink: /get-started/
+actionLink: /get-started.html
 features:
   - title: 要求简单
     details: 准备一双专业球鞋，穿上你最爱的舒适的球衣，即可加入我们的训练。

@@ -4,7 +4,7 @@ heroImage: /logo.png
 heroText: YQT Football Camp
 tagline: Non-profit football team training, have fun training
 actionText: Get Started
-actionLink: /en/get-started/
+actionLink: /en/get-started.html
 features:
   - title: Simple Requirements
     details: Get a pair of professional sneakers, put on your favorite comfortable jersey, and join us for training.

@@ -1,12 +1,15 @@
 module.exports = {
-  base: "/",
+  base: "/lite/",
   head: [["meta", { name: "theme-color", content: "#3eaf7c" }]],
+  // VuePress PWA checks this flag when service workers are unavailable.
+  define: { GA_ID: false },
   plugins: [
     [
       "@vuepress/pwa",
       {
         serviceWorker: true,
         updatePopup: true,
+        generateSWConfig: { importWorkboxFrom: "local" },
       },
     ],
     [
